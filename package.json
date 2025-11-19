@@ -1,0 +1,72 @@
+{
+  "name": "in2025dollars",
+  "version": "1.0.0",
+  "description": "Professional inflation calculator for Windows 11 - Convert historical dollar values to 2025 dollars",
+  "main": "dist/main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
+    "dev:react": "webpack serve --mode development",
+    "dev:electron": "wait-on http://localhost:3000 && electron .",
+    "build": "npm run build:react && npm run build:electron",
+    "build:react": "webpack --mode production",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "package": "npm run build && electron-builder build --win --publish never",
+    "package:dir": "npm run build && electron-builder build --win --dir"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.25",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "concurrently": "^8.2.2",
+    "css-loader": "6.11.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "html-webpack-plugin": "5.6.5",
+    "style-loader": "3.3.4",
+    "ts-loader": "9.5.4",
+    "typescript": "5.9.3",
+    "wait-on": "^7.2.0",
+    "webpack": "5.103.0",
+    "webpack-cli": "5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "build": {
+    "appId": "com.in2025dollars.app",
+    "productName": "In 2025 Dollars",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "publisherName": "In2025Dollars",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "In 2025 Dollars"
+    }
+  }
+}
